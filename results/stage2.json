@@ -1,0 +1,2245 @@
+{
+ "evolution": {
+  "elites": 6,
+  "tournament": 3,
+  "mutationRate": 0.08,
+  "mutationSize": 0.5,
+  "crossoverRate": 0.3,
+  "newcomers": 10,
+  "maxFamilyShare": 0.4,
+  "stallAfter": 8,
+  "stalledMutationBoost": 2,
+  "stalledNewcomers": 20
+ },
+ "limits": {
+  "meaningfulProgress": 0.5,
+  "giveUpAfter": 25,
+  "generationCap": 150,
+  "warmUpCap": 300,
+  "catchUpShare": 0.2,
+  "catchUpGenerations": 15
+ },
+ "runs": [
+  {
+   "kind": "game",
+   "index": 0,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 44,
+     "longestStall": 38,
+     "progress": 46.35,
+     "seconds": 7.9850565
+    },
+    {
+     "name": "Spikes first, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.2661617000000005
+    },
+    {
+     "name": "Spikes first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 50.25,
+     "seconds": 0.16332870000000002
+    },
+    {
+     "name": "Spikes first, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 52.05,
+     "seconds": 1.8295338999999986
+    },
+    {
+     "name": "Spikes first, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 1.943847099999999
+    },
+    {
+     "name": "Spikes first, 5 traps",
+     "cracked": true,
+     "generations": 6,
+     "longestStall": 1,
+     "progress": 53.25,
+     "seconds": 1.8885908999999992
+    },
+    {
+     "name": "Spikes first, 6 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.85,
+     "seconds": 2.0324412999999986
+    },
+    {
+     "name": "Spikes first, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 2.172302599999999
+    },
+    {
+     "name": "Spikes first, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 1.9079303
+    },
+    {
+     "name": "Spikes first, 9 traps",
+     "cracked": true,
+     "generations": 14,
+     "longestStall": 2,
+     "progress": 56.55,
+     "seconds": 2.652640300000003
+    },
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": true,
+     "generations": 6,
+     "longestStall": 4,
+     "progress": 58.349999999999994,
+     "seconds": 2.5896875
+    }
+   ],
+   "swarmFinishes": 2172,
+   "randomFinishes": 0,
+   "attempts": 44200,
+   "saws": {
+    "trained": 0.04,
+    "moved": 0.00025,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 0,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 11,
+     "longestStall": 6,
+     "progress": 46.35,
+     "seconds": 3.780817
+    },
+    {
+     "name": "Spikes first, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.4631838000000001
+    },
+    {
+     "name": "Spikes first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 50.25,
+     "seconds": 1.2415486
+    },
+    {
+     "name": "Spikes first, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 52.05,
+     "seconds": 0.23077170000000025
+    },
+    {
+     "name": "Spikes first, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 1.6466908000000011
+    },
+    {
+     "name": "Spikes first, 5 traps",
+     "cracked": true,
+     "generations": 29,
+     "longestStall": 20,
+     "progress": 53.25,
+     "seconds": 3.636806400000001
+    },
+    {
+     "name": "Spikes first, 6 traps",
+     "cracked": true,
+     "generations": 7,
+     "longestStall": 2,
+     "progress": 53.85,
+     "seconds": 2.2046227
+    },
+    {
+     "name": "Spikes first, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 0.1681995000000006
+    },
+    {
+     "name": "Spikes first, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 0.9892525999999998
+    },
+    {
+     "name": "Spikes first, 9 traps",
+     "cracked": true,
+     "generations": 3,
+     "longestStall": 1,
+     "progress": 56.55,
+     "seconds": 2.0433612999999986
+    },
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 58.349999999999994,
+     "seconds": 2.1970712999999997
+    }
+   ],
+   "swarmFinishes": 2128,
+   "randomFinishes": 0,
+   "attempts": 35400,
+   "saws": {
+    "trained": 0.065,
+    "moved": 0.0019999999999999996,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 0,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 8,
+     "longestStall": 2,
+     "progress": 46.35,
+     "seconds": 3.2141877999999995
+    },
+    {
+     "name": "Spikes first, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 0.6369692
+    },
+    {
+     "name": "Spikes first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 50.25,
+     "seconds": 0.3743672000000001
+    },
+    {
+     "name": "Spikes first, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 52.05,
+     "seconds": 1.5421871
+    },
+    {
+     "name": "Spikes first, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 1.7479223999999995
+    },
+    {
+     "name": "Spikes first, 5 traps",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 1.6762285000000001
+    },
+    {
+     "name": "Spikes first, 6 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.85,
+     "seconds": 1.7862595000000001
+    },
+    {
+     "name": "Spikes first, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 1.3986926999999996
+    },
+    {
+     "name": "Spikes first, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 0.7279353000000011
+    },
+    {
+     "name": "Spikes first, 9 traps",
+     "cracked": true,
+     "generations": 5,
+     "longestStall": 1,
+     "progress": 56.55,
+     "seconds": 2.1986348
+    },
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": true,
+     "generations": 12,
+     "longestStall": 8,
+     "progress": 58.349999999999994,
+     "seconds": 3.6999696
+    }
+   ],
+   "swarmFinishes": 2392,
+   "randomFinishes": 0,
+   "attempts": 32200,
+   "saws": {
+    "trained": 0.06,
+    "moved": 0.0024999999999999996,
+    "championMoved": 0.1
+   }
+  },
+  {
+   "kind": "game",
+   "index": 0,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 17,
+     "longestStall": 3,
+     "progress": 46.35,
+     "seconds": 4.5530202
+    },
+    {
+     "name": "Spikes first, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.7819809000000004
+    },
+    {
+     "name": "Spikes first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 50.25,
+     "seconds": 1.7140796
+    },
+    {
+     "name": "Spikes first, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 52.05,
+     "seconds": 1.530724399999999
+    },
+    {
+     "name": "Spikes first, 4 traps",
+     "cracked": true,
+     "generations": 10,
+     "longestStall": 3,
+     "progress": 53.25,
+     "seconds": 2.638890300000001
+    },
+    {
+     "name": "Spikes first, 5 traps",
+     "cracked": true,
+     "generations": 63,
+     "longestStall": 9,
+     "progress": 53.25,
+     "seconds": 7.0538468
+    },
+    {
+     "name": "Spikes first, 6 traps",
+     "cracked": true,
+     "generations": 6,
+     "longestStall": 1,
+     "progress": 53.85,
+     "seconds": 2.455403999999999
+    },
+    {
+     "name": "Spikes first, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 2.2648436999999975
+    },
+    {
+     "name": "Spikes first, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.55,
+     "seconds": 0.8961442999999999
+    },
+    {
+     "name": "Spikes first, 9 traps",
+     "cracked": true,
+     "generations": 20,
+     "longestStall": 6,
+     "progress": 56.55,
+     "seconds": 3.968387599999998
+    },
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 58.349999999999994,
+     "seconds": 1.8428578999999992
+    }
+   ],
+   "swarmFinishes": 2198,
+   "randomFinishes": 0,
+   "attempts": 55600,
+   "saws": {
+    "trained": 0.07,
+    "moved": 0.012750000000000001,
+    "championMoved": 0.1
+   }
+  },
+  {
+   "kind": "game",
+   "index": 0,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 10,
+     "longestStall": 8,
+     "progress": 46.35,
+     "seconds": 3.5589181000000005
+    },
+    {
+     "name": "Spikes first, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.5693559
+    },
+    {
+     "name": "Spikes first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 50.25,
+     "seconds": 1.7959462999999996
+    },
+    {
+     "name": "Spikes first, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 52.05,
+     "seconds": 1.8189264000000003
+    },
+    {
+     "name": "Spikes first, 4 traps",
+     "cracked": false,
+     "generations": 26,
+     "longestStall": 25,
+     "progress": 39.6,
+     "seconds": 2.5232389000000004
+    }
+   ],
+   "swarmFinishes": 1361,
+   "randomFinishes": 0,
+   "attempts": 19800
+  },
+  {
+   "kind": "game",
+   "index": 1,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 44,
+     "longestStall": 38,
+     "progress": 46.35,
+     "seconds": 8.042364400000002
+    },
+    {
+     "name": "Slippery, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.1,
+     "seconds": 0.7333366000000006
+    },
+    {
+     "name": "Slippery, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 49.8,
+     "seconds": 1.901614599999999
+    },
+    {
+     "name": "Slippery, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 1.0498433000000005
+    },
+    {
+     "name": "Slippery, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 0.7416560000000009
+    },
+    {
+     "name": "Slippery, 5 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51.75,
+     "seconds": 1.3303842000000003
+    },
+    {
+     "name": "Slippery, 6 traps",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 1,
+     "progress": 51.75,
+     "seconds": 1.4383345000000007
+    },
+    {
+     "name": "Slippery, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.05,
+     "seconds": 1.810856099999999
+    },
+    {
+     "name": "Slippery, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.5,
+     "seconds": 0.46420899999999893
+    },
+    {
+     "name": "Slippery, 9 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.25,
+     "seconds": 0.9399354999999996
+    },
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 56.25,
+     "seconds": 3.362111700000001
+    }
+   ],
+   "swarmFinishes": 2157,
+   "randomFinishes": 0,
+   "attempts": 29800,
+   "saws": {
+    "trained": 0.085,
+    "moved": 0.00525,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 1,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 11,
+     "longestStall": 6,
+     "progress": 46.35,
+     "seconds": 3.6427112999999998
+    },
+    {
+     "name": "Slippery, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.1,
+     "seconds": 2.2420120999999997
+    },
+    {
+     "name": "Slippery, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 49.8,
+     "seconds": 1.2514983000000002
+    },
+    {
+     "name": "Slippery, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 0.17955369999999948
+    },
+    {
+     "name": "Slippery, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 2.098269
+    },
+    {
+     "name": "Slippery, 5 traps",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 51.75,
+     "seconds": 2.279544099999999
+    },
+    {
+     "name": "Slippery, 6 traps",
+     "cracked": true,
+     "generations": 3,
+     "longestStall": 1,
+     "progress": 51.75,
+     "seconds": 1.7305939
+    },
+    {
+     "name": "Slippery, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.05,
+     "seconds": 0.9316728999999996
+    },
+    {
+     "name": "Slippery, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.5,
+     "seconds": 1.5170674
+    },
+    {
+     "name": "Slippery, 9 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.25,
+     "seconds": 0.6792352999999984
+    },
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": true,
+     "generations": 5,
+     "longestStall": 1,
+     "progress": 56.25,
+     "seconds": 3.224102900000002
+    }
+   ],
+   "swarmFinishes": 2461,
+   "randomFinishes": 0,
+   "attempts": 28000,
+   "saws": {
+    "trained": 0.04,
+    "moved": 0.00125,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 1,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 8,
+     "longestStall": 2,
+     "progress": 46.35,
+     "seconds": 3.4028539
+    },
+    {
+     "name": "Slippery, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.1,
+     "seconds": 0.8136647999999995
+    },
+    {
+     "name": "Slippery, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 49.8,
+     "seconds": 0.8820649999999997
+    },
+    {
+     "name": "Slippery, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 0.1825637999999999
+    },
+    {
+     "name": "Slippery, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 0.6214287999999997
+    },
+    {
+     "name": "Slippery, 5 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51.75,
+     "seconds": 0.3989384
+    },
+    {
+     "name": "Slippery, 6 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51.75,
+     "seconds": 1.9060128000000005
+    },
+    {
+     "name": "Slippery, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.05,
+     "seconds": 2.4975643
+    },
+    {
+     "name": "Slippery, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.5,
+     "seconds": 2.4937883999999992
+    },
+    {
+     "name": "Slippery, 9 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.25,
+     "seconds": 2.1074331999999996
+    },
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": true,
+     "generations": 20,
+     "longestStall": 3,
+     "progress": 56.25,
+     "seconds": 4.8341484
+    }
+   ],
+   "swarmFinishes": 1940,
+   "randomFinishes": 0,
+   "attempts": 28200,
+   "saws": {
+    "trained": 0.035,
+    "moved": 0.00025,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 1,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 17,
+     "longestStall": 3,
+     "progress": 46.35,
+     "seconds": 4.493539299999999
+    },
+    {
+     "name": "Slippery, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.1,
+     "seconds": 1.7701508000000004
+    },
+    {
+     "name": "Slippery, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 49.8,
+     "seconds": 2.1772065999999994
+    },
+    {
+     "name": "Slippery, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 2.2770416000000004
+    },
+    {
+     "name": "Slippery, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 1.2514045999999999
+    },
+    {
+     "name": "Slippery, 5 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51.75,
+     "seconds": 0.836164200000001
+    },
+    {
+     "name": "Slippery, 6 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51.75,
+     "seconds": 1.0268518999999996
+    },
+    {
+     "name": "Slippery, 7 traps",
+     "cracked": true,
+     "generations": 5,
+     "longestStall": 4,
+     "progress": 54.599999999999994,
+     "seconds": 2.424748300000001
+    },
+    {
+     "name": "Slippery, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.5,
+     "seconds": 1.5614722
+    },
+    {
+     "name": "Slippery, 9 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.25,
+     "seconds": 0.6702936999999983
+    },
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": true,
+     "generations": 7,
+     "longestStall": 2,
+     "progress": 56.25,
+     "seconds": 3.227118300000002
+    }
+   ],
+   "swarmFinishes": 2715,
+   "randomFinishes": 0,
+   "attempts": 32400,
+   "saws": {
+    "trained": 0.045,
+    "moved": 0.001,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 1,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 10,
+     "longestStall": 8,
+     "progress": 46.35,
+     "seconds": 3.5262876
+    },
+    {
+     "name": "Slippery, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.1,
+     "seconds": 1.2753433999999997
+    },
+    {
+     "name": "Slippery, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 49.8,
+     "seconds": 1.0579431000000004
+    },
+    {
+     "name": "Slippery, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 0.1686232
+    },
+    {
+     "name": "Slippery, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51,
+     "seconds": 1.1071150000000007
+    },
+    {
+     "name": "Slippery, 5 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 51.75,
+     "seconds": 1.410728799999999
+    },
+    {
+     "name": "Slippery, 6 traps",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 51.75,
+     "seconds": 1.6870889000000007
+    },
+    {
+     "name": "Slippery, 7 traps",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 55.05,
+     "seconds": 2.3512381999999996
+    },
+    {
+     "name": "Slippery, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.5,
+     "seconds": 2.1508133
+    },
+    {
+     "name": "Slippery, 9 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 56.25,
+     "seconds": 0.18291469999999935
+    },
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 56.25,
+     "seconds": 3.046865100000001
+    }
+   ],
+   "swarmFinishes": 2180,
+   "randomFinishes": 0,
+   "attempts": 27400,
+   "saws": {
+    "trained": 0.045,
+    "moved": 0.0035000000000000005,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 2,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 44,
+     "longestStall": 38,
+     "progress": 46.35,
+     "seconds": 8.0949709
+    },
+    {
+     "name": "Saws first, 1 traps",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 46.35,
+     "seconds": 2.2609324000000015
+    },
+    {
+     "name": "Saws first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.8378733000000012
+    },
+    {
+     "name": "Saws first, 3 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.4943919999999997
+    },
+    {
+     "name": "Saws first, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 50.25,
+     "seconds": 1.5944938999999996
+    },
+    {
+     "name": "Saws first, 5 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 52.65,
+     "seconds": 1.7821951999999983
+    },
+    {
+     "name": "Saws first, 6 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 1.8197034999999997
+    },
+    {
+     "name": "Saws first, 7 traps",
+     "cracked": true,
+     "generations": 16,
+     "longestStall": 10,
+     "progress": 53.25,
+     "seconds": 4.056588399999997
+    },
+    {
+     "name": "Saws first, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 2.0658874
+    },
+    {
+     "name": "Saws first, 9 traps",
+     "cracked": true,
+     "generations": 5,
+     "longestStall": 1,
+     "progress": 54.75,
+     "seconds": 2.540638799999997
+    },
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": true,
+     "generations": 9,
+     "longestStall": 2,
+     "progress": 55.949999999999996,
+     "seconds": 3.8250651999999974
+    }
+   ],
+   "swarmFinishes": 2117,
+   "randomFinishes": 0,
+   "attempts": 49600,
+   "saws": {
+    "trained": 0.045,
+    "moved": 0.00025,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 2,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 11,
+     "longestStall": 6,
+     "progress": 46.35,
+     "seconds": 3.7151067
+    },
+    {
+     "name": "Saws first, 1 traps",
+     "cracked": true,
+     "generations": 5,
+     "longestStall": 2,
+     "progress": 46.35,
+     "seconds": 1.7906125000000002
+    },
+    {
+     "name": "Saws first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.481143
+    },
+    {
+     "name": "Saws first, 3 traps",
+     "cracked": true,
+     "generations": 24,
+     "longestStall": 20,
+     "progress": 47.55,
+     "seconds": 5.265432099999999
+    },
+    {
+     "name": "Saws first, 4 traps",
+     "cracked": true,
+     "generations": 10,
+     "longestStall": 3,
+     "progress": 50.25,
+     "seconds": 4.344210199999999
+    },
+    {
+     "name": "Saws first, 5 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 52.65,
+     "seconds": 1.7151368999999976
+    },
+    {
+     "name": "Saws first, 6 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 0.4704897000000019
+    },
+    {
+     "name": "Saws first, 7 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 0.8154422999999988
+    },
+    {
+     "name": "Saws first, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 0.6053832999999977
+    },
+    {
+     "name": "Saws first, 9 traps",
+     "cracked": true,
+     "generations": 5,
+     "longestStall": 2,
+     "progress": 54.75,
+     "seconds": 2.2218764999999987
+    },
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.949999999999996,
+     "seconds": 2.254861299999997
+    }
+   ],
+   "swarmFinishes": 1681,
+   "randomFinishes": 0,
+   "attempts": 36000,
+   "saws": {
+    "trained": 0.105,
+    "moved": 0.0034999999999999996,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 2,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 8,
+     "longestStall": 2,
+     "progress": 46.35,
+     "seconds": 3.3581486
+    },
+    {
+     "name": "Saws first, 1 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 46.35,
+     "seconds": 1.8092588
+    },
+    {
+     "name": "Saws first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.3583406000000005
+    },
+    {
+     "name": "Saws first, 3 traps",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.7307797999999994
+    },
+    {
+     "name": "Saws first, 4 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 50.25,
+     "seconds": 1.2794542000000002
+    },
+    {
+     "name": "Saws first, 5 traps",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 52.65,
+     "seconds": 2.4648891
+    },
+    {
+     "name": "Saws first, 6 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 2.2456813
+    },
+    {
+     "name": "Saws first, 7 traps",
+     "cracked": true,
+     "generations": 6,
+     "longestStall": 2,
+     "progress": 53.25,
+     "seconds": 3.333932499999999
+    },
+    {
+     "name": "Saws first, 8 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 53.25,
+     "seconds": 2.5912975000000005
+    },
+    {
+     "name": "Saws first, 9 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 54.75,
+     "seconds": 1.9739958000000006
+    },
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 55.949999999999996,
+     "seconds": 1.876350699999999
+    }
+   ],
+   "swarmFinishes": 2896,
+   "randomFinishes": 0,
+   "attempts": 33800,
+   "saws": {
+    "trained": 0.225,
+    "moved": 0.015500000000000003,
+    "championMoved": 0
+   }
+  },
+  {
+   "kind": "game",
+   "index": 2,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 17,
+     "longestStall": 3,
+     "progress": 46.35,
+     "seconds": 3.9058775000000003
+    },
+    {
+     "name": "Saws first, 1 traps",
+     "cracked": true,
+     "generations": 13,
+     "longestStall": 5,
+     "progress": 46.35,
+     "seconds": 3.3993865999999997
+    },
+    {
+     "name": "Saws first, 2 traps",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.961699700000001
+    },
+    {
+     "name": "Saws first, 3 traps",
+     "cracked": false,
+     "generations": 28,
+     "longestStall": 25,
+     "progress": 30.9,
+     "seconds": 2.8049079999999993
+    }
+   ],
+   "swarmFinishes": 313,
+   "randomFinishes": 0,
+   "attempts": 21000
+  },
+  {
+   "kind": "game",
+   "index": 2,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Starter",
+     "cracked": true,
+     "generations": 10,
+     "longestStall": 8,
+     "progress": 46.35,
+     "seconds": 3.251519199999999
+    },
+    {
+     "name": "Saws first, 1 traps",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 46.35,
+     "seconds": 2.048444200000002
+    },
+    {
+     "name": "Saws first, 2 traps",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 47.55,
+     "seconds": 1.5813128999999972
+    },
+    {
+     "name": "Saws first, 3 traps",
+     "cracked": true,
+     "generations": 9,
+     "longestStall": 4,
+     "progress": 47.55,
+     "seconds": 1.8821427999999978
+    },
+    {
+     "name": "Saws first, 4 traps",
+     "cracked": true,
+     "generations": 3,
+     "longestStall": 1,
+     "progress": 50.25,
+     "seconds": 1.871357100000001
+    },
+    {
+     "name": "Saws first, 5 traps",
+     "cracked": false,
+     "generations": 26,
+     "longestStall": 25,
+     "progress": 39.15,
+     "seconds": 2.3091226000000025
+    }
+   ],
+   "swarmFinishes": 1059,
+   "randomFinishes": 0,
+   "attempts": 25600
+  },
+  {
+   "kind": "scratch",
+   "index": 0,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": false,
+     "generations": 43,
+     "longestStall": 25,
+     "progress": 35.39999999999999,
+     "seconds": 3.661030700000003
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 8600
+  },
+  {
+   "kind": "scratch",
+   "index": 0,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": false,
+     "generations": 37,
+     "longestStall": 25,
+     "progress": 35.39999999999999,
+     "seconds": 3.1604876
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 7400
+  },
+  {
+   "kind": "scratch",
+   "index": 0,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": false,
+     "generations": 33,
+     "longestStall": 25,
+     "progress": 35.39999999999999,
+     "seconds": 2.7084959999999993
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 6600
+  },
+  {
+   "kind": "scratch",
+   "index": 0,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": false,
+     "generations": 54,
+     "longestStall": 25,
+     "progress": 47.55,
+     "seconds": 4.972087999999999
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 10800
+  },
+  {
+   "kind": "scratch",
+   "index": 0,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Spikes first, 10 traps",
+     "cracked": false,
+     "generations": 47,
+     "longestStall": 25,
+     "progress": 32.25,
+     "seconds": 3.451231500000002
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 9400
+  },
+  {
+   "kind": "scratch",
+   "index": 1,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": false,
+     "generations": 33,
+     "longestStall": 25,
+     "progress": 34.35,
+     "seconds": 3.9476306999999977
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 6600
+  },
+  {
+   "kind": "scratch",
+   "index": 1,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": false,
+     "generations": 36,
+     "longestStall": 25,
+     "progress": 34.35,
+     "seconds": 4.9354964
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 7200
+  },
+  {
+   "kind": "scratch",
+   "index": 1,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": false,
+     "generations": 45,
+     "longestStall": 25,
+     "progress": 34.35,
+     "seconds": 5.152821100000001
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 9000
+  },
+  {
+   "kind": "scratch",
+   "index": 1,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": false,
+     "generations": 47,
+     "longestStall": 25,
+     "progress": 34.35,
+     "seconds": 5.6509393999999995
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 9400
+  },
+  {
+   "kind": "scratch",
+   "index": 1,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Slippery, 10 traps",
+     "cracked": false,
+     "generations": 41,
+     "longestStall": 25,
+     "progress": 34.35,
+     "seconds": 4.9903815
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 8200
+  },
+  {
+   "kind": "scratch",
+   "index": 2,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": false,
+     "generations": 48,
+     "longestStall": 25,
+     "progress": 37.949999999999996,
+     "seconds": 4.2866398000000006
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 9600
+  },
+  {
+   "kind": "scratch",
+   "index": 2,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": false,
+     "generations": 29,
+     "longestStall": 25,
+     "progress": 33,
+     "seconds": 2.6358415999999996
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 5800
+  },
+  {
+   "kind": "scratch",
+   "index": 2,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": false,
+     "generations": 44,
+     "longestStall": 25,
+     "progress": 33,
+     "seconds": 3.4610514
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 8800
+  },
+  {
+   "kind": "scratch",
+   "index": 2,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": false,
+     "generations": 50,
+     "longestStall": 25,
+     "progress": 33,
+     "seconds": 3.765420900000001
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 10000
+  },
+  {
+   "kind": "scratch",
+   "index": 2,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Saws first, 10 traps",
+     "cracked": false,
+     "generations": 86,
+     "longestStall": 25,
+     "progress": 48.599999999999994,
+     "seconds": 7.4156235000000015
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 17200
+  },
+  {
+   "kind": "level",
+   "index": 0,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Gaps and spikes",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 26.55,
+     "seconds": 1.1168940000000003
+    }
+   ],
+   "swarmFinishes": 314,
+   "randomFinishes": 0,
+   "attempts": 3600
+  },
+  {
+   "kind": "level",
+   "index": 0,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Gaps and spikes",
+     "cracked": true,
+     "generations": 5,
+     "longestStall": 1,
+     "progress": 26.55,
+     "seconds": 0.9076286
+    }
+   ],
+   "swarmFinishes": 227,
+   "randomFinishes": 3,
+   "attempts": 2800
+  },
+  {
+   "kind": "level",
+   "index": 0,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Gaps and spikes",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 26.55,
+     "seconds": 1.044312899999997
+    }
+   ],
+   "swarmFinishes": 328,
+   "randomFinishes": 1,
+   "attempts": 3200
+  },
+  {
+   "kind": "level",
+   "index": 0,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Gaps and spikes",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 26.55,
+     "seconds": 1.0924416999999993
+    }
+   ],
+   "swarmFinishes": 285,
+   "randomFinishes": 3,
+   "attempts": 3400
+  },
+  {
+   "kind": "level",
+   "index": 0,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Gaps and spikes",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 26.55,
+     "seconds": 0.9724559000000008
+    }
+   ],
+   "swarmFinishes": 180,
+   "randomFinishes": 3,
+   "attempts": 3400
+  },
+  {
+   "kind": "level",
+   "index": 1,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Saws",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 20.849999999999998,
+     "seconds": 0.9314483
+    }
+   ],
+   "swarmFinishes": 231,
+   "randomFinishes": 8,
+   "attempts": 2400,
+   "saws": {
+    "trained": 0.215,
+    "moved": 0.0805,
+    "championMoved": 0.2
+   }
+  },
+  {
+   "kind": "level",
+   "index": 1,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Saws",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 20.849999999999998,
+     "seconds": 1.2016130999999988
+    }
+   ],
+   "swarmFinishes": 245,
+   "randomFinishes": 8,
+   "attempts": 3200,
+   "saws": {
+    "trained": 0.17,
+    "moved": 0.11025,
+    "championMoved": 0.25
+   }
+  },
+  {
+   "kind": "level",
+   "index": 1,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Saws",
+     "cracked": true,
+     "generations": 3,
+     "longestStall": 0,
+     "progress": 20.849999999999998,
+     "seconds": 0.8446353000000018
+    }
+   ],
+   "swarmFinishes": 155,
+   "randomFinishes": 2,
+   "attempts": 2000,
+   "saws": {
+    "trained": 0.205,
+    "moved": 0.0885,
+    "championMoved": 0.2
+   }
+  },
+  {
+   "kind": "level",
+   "index": 1,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Saws",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 20.849999999999998,
+     "seconds": 1.0870758999999999
+    }
+   ],
+   "swarmFinishes": 224,
+   "randomFinishes": 6,
+   "attempts": 3000,
+   "saws": {
+    "trained": 0.21,
+    "moved": 0.0975,
+    "championMoved": 0.25
+   }
+  },
+  {
+   "kind": "level",
+   "index": 1,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Saws",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 20.849999999999998,
+     "seconds": 0.7806392000000014
+    }
+   ],
+   "swarmFinishes": 157,
+   "randomFinishes": 3,
+   "attempts": 1800,
+   "saws": {
+    "trained": 0.215,
+    "moved": 0.10574999999999998,
+    "championMoved": 0.4
+   }
+  },
+  {
+   "kind": "level",
+   "index": 2,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Too high",
+     "cracked": true,
+     "generations": 14,
+     "longestStall": 11,
+     "progress": 32.25,
+     "seconds": 2.9545668000000007
+    }
+   ],
+   "swarmFinishes": 130,
+   "randomFinishes": 0,
+   "attempts": 5800
+  },
+  {
+   "kind": "level",
+   "index": 2,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Too high",
+     "cracked": true,
+     "generations": 34,
+     "longestStall": 8,
+     "progress": 32.25,
+     "seconds": 4.9047435
+    }
+   ],
+   "swarmFinishes": 59,
+   "randomFinishes": 0,
+   "attempts": 9800
+  },
+  {
+   "kind": "level",
+   "index": 2,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Too high",
+     "cracked": true,
+     "generations": 11,
+     "longestStall": 2,
+     "progress": 32.25,
+     "seconds": 2.7581875000000036
+    }
+   ],
+   "swarmFinishes": 152,
+   "randomFinishes": 1,
+   "attempts": 5200
+  },
+  {
+   "kind": "level",
+   "index": 2,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Too high",
+     "cracked": true,
+     "generations": 37,
+     "longestStall": 22,
+     "progress": 32.25,
+     "seconds": 5.323106899999999
+    }
+   ],
+   "swarmFinishes": 192,
+   "randomFinishes": 0,
+   "attempts": 10400
+  },
+  {
+   "kind": "level",
+   "index": 2,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Too high",
+     "cracked": true,
+     "generations": 24,
+     "longestStall": 17,
+     "progress": 32.25,
+     "seconds": 3.8222986999999957
+    }
+   ],
+   "swarmFinishes": 197,
+   "randomFinishes": 0,
+   "attempts": 7800
+  },
+  {
+   "kind": "level",
+   "index": 3,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Bounce and ice",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 28.2,
+     "seconds": 0.934659599999999
+    }
+   ],
+   "swarmFinishes": 218,
+   "randomFinishes": 3,
+   "attempts": 2000
+  },
+  {
+   "kind": "level",
+   "index": 3,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Bounce and ice",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 2,
+     "progress": 28.2,
+     "seconds": 0.8945880000000034
+    }
+   ],
+   "swarmFinishes": 129,
+   "randomFinishes": 3,
+   "attempts": 2000
+  },
+  {
+   "kind": "level",
+   "index": 3,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Bounce and ice",
+     "cracked": true,
+     "generations": 4,
+     "longestStall": 1,
+     "progress": 28.2,
+     "seconds": 1.3752069000000047
+    }
+   ],
+   "swarmFinishes": 264,
+   "randomFinishes": 6,
+   "attempts": 3000
+  },
+  {
+   "kind": "level",
+   "index": 3,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Bounce and ice",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 28.2,
+     "seconds": 0.7297788999999976
+    }
+   ],
+   "swarmFinishes": 134,
+   "randomFinishes": 3,
+   "attempts": 1600
+  },
+  {
+   "kind": "level",
+   "index": 3,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Bounce and ice",
+     "cracked": true,
+     "generations": 1,
+     "longestStall": 0,
+     "progress": 28.2,
+     "seconds": 0.8791033000000025
+    }
+   ],
+   "swarmFinishes": 170,
+   "randomFinishes": 0,
+   "attempts": 2000
+  },
+  {
+   "kind": "level",
+   "index": 4,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "Wall-jump shaft",
+     "cracked": true,
+     "generations": 16,
+     "longestStall": 4,
+     "progress": 25.65,
+     "seconds": 2.5828914000000003
+    }
+   ],
+   "swarmFinishes": 176,
+   "randomFinishes": 4,
+   "attempts": 4400
+  },
+  {
+   "kind": "level",
+   "index": 4,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "Wall-jump shaft",
+     "cracked": true,
+     "generations": 3,
+     "longestStall": 0,
+     "progress": 25.65,
+     "seconds": 1.6598925999999992
+    }
+   ],
+   "swarmFinishes": 294,
+   "randomFinishes": 0,
+   "attempts": 3000
+  },
+  {
+   "kind": "level",
+   "index": 4,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "Wall-jump shaft",
+     "cracked": true,
+     "generations": 2,
+     "longestStall": 0,
+     "progress": 25.65,
+     "seconds": 1.799215900000003
+    }
+   ],
+   "swarmFinishes": 262,
+   "randomFinishes": 2,
+   "attempts": 3400
+  },
+  {
+   "kind": "level",
+   "index": 4,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "Wall-jump shaft",
+     "cracked": true,
+     "generations": 13,
+     "longestStall": 6,
+     "progress": 25.65,
+     "seconds": 3.2842641999999977
+    }
+   ],
+   "swarmFinishes": 264,
+   "randomFinishes": 3,
+   "attempts": 5200
+  },
+  {
+   "kind": "level",
+   "index": 4,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "Wall-jump shaft",
+     "cracked": true,
+     "generations": 7,
+     "longestStall": 4,
+     "progress": 25.65,
+     "seconds": 1.9846385000000009
+    }
+   ],
+   "swarmFinishes": 237,
+   "randomFinishes": 4,
+   "attempts": 3400
+  },
+  {
+   "kind": "level",
+   "index": 5,
+   "seed": 1,
+   "rounds": [
+    {
+     "name": "First steps",
+     "cracked": false,
+     "generations": 134,
+     "longestStall": 25,
+     "progress": 48.75,
+     "seconds": 10.3500259
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 26800
+  },
+  {
+   "kind": "level",
+   "index": 5,
+   "seed": 2,
+   "rounds": [
+    {
+     "name": "First steps",
+     "cracked": false,
+     "generations": 80,
+     "longestStall": 25,
+     "progress": 43.199999999999996,
+     "seconds": 6.089763200000001
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 16000
+  },
+  {
+   "kind": "level",
+   "index": 5,
+   "seed": 3,
+   "rounds": [
+    {
+     "name": "First steps",
+     "cracked": false,
+     "generations": 42,
+     "longestStall": 25,
+     "progress": 30.449999999999996,
+     "seconds": 3.045120600000002
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 8400
+  },
+  {
+   "kind": "level",
+   "index": 5,
+   "seed": 4,
+   "rounds": [
+    {
+     "name": "First steps",
+     "cracked": false,
+     "generations": 102,
+     "longestStall": 25,
+     "progress": 50.24999999999999,
+     "seconds": 7.8122791
+    }
+   ],
+   "swarmFinishes": 0,
+   "randomFinishes": 0,
+   "attempts": 20400
+  },
+  {
+   "kind": "level",
+   "index": 5,
+   "seed": 5,
+   "rounds": [
+    {
+     "name": "First steps",
+     "cracked": true,
+     "generations": 66,
+     "longestStall": 17,
+     "progress": 56.699999999999996,
+     "seconds": 6.368177799999998
+    }
+   ],
+   "swarmFinishes": 17,
+   "randomFinishes": 0,
+   "attempts": 16200
+  }
+ ]
+}

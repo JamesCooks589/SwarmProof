@@ -1,0 +1,35 @@
+{
+  "name": "swarmproof",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @swarmproof/web",
+    "build": "npm run typecheck && npm run build -w @swarmproof/web",
+    "preview": "npm run preview -w @swarmproof/web",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/sim && tsc -p tools && tsc -p apps/web",
+    "bench": "node tools/bench.ts",
+    "solve": "node tools/solve.ts",
+    "check:browsers": "node tools/check-browsers.ts",
+    "experiment": "node tools/experiment.ts",
+    "sweep": "node tools/sweep.ts",
+    "check:game": "node tools/check-game.ts",
+    "balance": "node tools/builders.ts",
+    "replay": "node tools/replay-game.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

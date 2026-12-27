@@ -26,13 +26,13 @@ It is a portfolio project. Its job is to show an understanding of neuroevolution
 ## The game
 
 ### Warm-up
-Before round 1, the swarm starts with random brains on an easy level with no added pieces. It trains until it passes. The warm-up is not scored and the swarm cannot give up. Test the starter level in advance to make sure it is reliably learnable.
+Before round 1, the swarm starts with random brains on an easy level with no added pieces. It trains until it passes, then practises until 40% finish or 40 more generations pass *(tune)*, so the first trap does not end the game. Next, the swarm runs a few fixed practice courses with traps on them, so it does not meet the visitor's first trap having never seen an obstacle. The warm-up is not scored and the swarm cannot give up. Test the starter level in advance to make sure it is reliably learnable.
 
 ### One round
 1. **Pick:** the visitor is offered three pieces and places one. Early rounds offer milder pieces and later rounds nastier ones, so games build up.
 2. **First attempt:** the current swarm meets the new trap in real time. Most of it dying here is expected, and is part of the fun.
 3. **Training:** evolution runs as fast as the machine allows. The screen shows recent generations replayed, a generation counter, a death counter and a heatmap of where agents die.
-4. **Cracked:** the first agent reaches the exit. Show the key generations replay, ending with that run in real time.
+4. **Cracked:** 5% of the swarm (10 agents) reaches the exit in one generation *(tune)*, so one lucky run is not enough. Mark the first agent through as its own moment. Then show the key generations replay, ending with the best run in real time.
 5. **Catch up:** training continues briefly, until 20% of the swarm finishes or 15 generations pass *(tune)*. Then the next round begins with the same swarm. Catch-up generations do not count towards the score.
 
 Aim for 20 to 40 seconds of training in a typical round on an ordinary laptop *(tune)*.
@@ -43,6 +43,7 @@ This is a main feature, not an extra. It is how a visitor sees learning happen w
 - After each round, replay about 3 to 5 key generations *(tune)* as a short sequence, each labelled with its generation number:
   - the first generation to meet the trap
   - the generations with the biggest jumps in progress
+  - the generation where the first agent got through
   - the generation that cracked it, or the best one if the swarm gave up
 - Show the whole swarm in each one, with the best agent highlighted and winning families shown by colour.
 - The visitor can skip the replay, watch it again, change its speed and step between key generations.
@@ -54,8 +55,10 @@ Following one chosen agent comes later (see Later ideas), but the saved IDs and 
 
 ### How it ends
 - **The swarm wins** if it beats all 10 rounds.
-- **The swarm gives up** when it stops improving, not simply because it has failed many times. It gives up after 25 generations in a row with no meaningful progress, or at a hard cap of 150 generations in the round *(tune)*. Meaningful progress means the best agent gets at least half a tile further along the route than any before it in that round *(tune)*.
-- The visitor must then beat the level.
+- **The swarm gives up** when it stops improving, not simply because it has failed many times. It gives up after 25 generations in a row with no meaningful progress, or at a hard cap of 150 generations in the round *(tune)*. Meaningful progress means the best agent gets at least half a tile further along the route than any before it in that round *(tune)*, or more agents finish than in any generation before.
+- In rounds 1 to 3 it waits 60 generations instead of 25, so one good trap rarely ends the game early *(tune)*.
+- **Second wind:** if the swarm is about to give up but its best agent is still alive, it has survived the traps and got stuck. The swarm then gets 25 more generations, once per round *(tune)*. This avoids hollow wins where an agent beats the traps and just stops.
+- When the swarm gives up, the visitor must beat the level.
   - If they beat it, the level is **Swarmproof**, the visitor wins and the game ends.
   - If they can't, they remove the last piece and choose a different one. The swarm returns to how it was before that piece, and the round's generations are not counted.
 

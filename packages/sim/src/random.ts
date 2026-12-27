@@ -1,0 +1,36 @@
+/**
+ * Seeded randomness. Integer-only, so it gives the same numbers everywhere.
+ * Math.random must never be used in the simulation.
+ */
+
+function mix(h: number): number {
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+/** Combines several integers into one seed. The order of the parts matters. */
+export function deriveSeed(...parts: number[]): number {
+  let h = 0x9e3779b9;
+  for (const part of parts) h = mix((Math.imul(h, 31) + part) | 0);
+  return h;
+}
+
+/**
+ * Each agent's seed depends only on where it sits in the game, never on which
+ * worker ran it or when it finished.
+ */
+export function agentSeed(gameSeed: number, round: number, generation: number, index: number): number {
+  return deriveSeed(gameSeed, round, generation, index);
+}
+
+/** Returns a function giving numbers from 0 up to (not including) 1. The generator is mulberry32. */
+export function createRandom(seed: number): () => number {
+  let state = seed | 0;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
