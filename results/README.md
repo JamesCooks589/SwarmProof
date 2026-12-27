@@ -107,3 +107,32 @@ Final balance, seeds 51 to 59:
 | Anywhere | 1 of 9 | 8 |
 
 Repeat the first-trap test with `node tools/first-trap.ts`.
+
+## Distant saws and the proof run (simulation version 8)
+
+Three real games led to these changes.
+
+**Distant saws threw the swarm off.** In one game the best agent passed every trap, got within three tiles of the exit, then turned round and ran back. Its sense of direction still pointed at the exit, but a saw's signal grew stronger with distance, so saws far behind it drowned that out. Saws now fade to nothing at 12 tiles.
+
+To test it, 13 swarms finished their warm-up and then met one harmless saw that nobody can touch. Agents finishing, out of 2,600:
+
+| | No saw | Saw far left | Saw far right |
+|---|---|---|---|
+| Version 7 | 1,140 | 475 | 386 |
+| Version 8 | 1,102 | 1,097 | 1,112 |
+
+**The second wind now also covers agents that wander off.** It applies if the best agent died more than a second after its furthest point.
+
+Neither change clearly alters how strong the swarm is overall. On fixed trap lists it survived 30 of 42 games, against 27 of 42 before. Hollow wins were too rare to compare, at one each.
+
+**The visitor could be stuck behind a jump only the swarm can do.** In one game, spikes under a low block left 3 working combinations of timing and hold length out of 2,700 tried. The swarm cracked it in 12 generations. The visitor could never win after that, because only the newest piece can be taken back. The proof run now starts just before the newest trap. In all three real games, the solver can reach the exit from the new starting place.
+
+Balance, seeds 51 to 55:
+
+| Visitor | Games won | Rounds in which they won |
+|---|---|---|
+| Ruthless | 3 of 5 | 5, 10, 10 |
+| In the way | 2 of 5 | 4, 10 |
+| Anywhere | 1 of 5 | 2 |
+
+The scripted visitor proves levels with the solver, so these numbers do not show how hard the proof run is for a person.

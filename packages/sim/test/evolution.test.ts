@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { breed, compileLevel, createSwarm, EVOLUTION, Outcome, ROUND, runBatch, scoreAttempt, STARTER_LEVEL, SWARM, TEST_LEVELS, trainRound, trainWarmUp, type Level, type AttemptResult, type Evaluate, type Swarm } from '../src/index.ts';
+import { breed, compileLevel, createSwarm, EVOLUTION, Outcome, ROUND, runBatch, scoreAttempt, STARTER_LEVEL, SWARM, TEST_LEVELS, trainRound, trainWarmUp, type Level, type Piece, type AttemptResult, type Evaluate, type Swarm } from '../src/index.ts';
 import { createNodePool } from '../../../tools/node-pool.ts';
 
 const attempt = (over: Partial<AttemptResult>): AttemptResult => ({ outcome: Outcome.Died, ticks: 100, progress: 5, progressTick: 50, endX: 0, endY: 0, fingerprint: 0, ...over });
@@ -60,11 +60,14 @@ it('gives up when stuck, but not during the warm-up', async () => {
   expect(warmUp.generations).toBe(ROUND.warmUpCap);
 });
 
-it('gets a second wind only if its best agent is alive but stuck, and only once', async () => {
+it('gets a second wind only if its best agent got past the traps but got stuck, and only once', async () => {
   const evolution = { ...EVOLUTION, stalledNewcomers: 2, newcomers: 2 };
   const run = (evaluate: Evaluate) => trainRound({ swarm: createSwarm(1, 20), round: 1, evaluate, evolution });
   const died = await run((brains) => brains.map(() => attempt({ outcome: Outcome.Died })));
   expect(died).toMatchObject({ secondWind: false, generations: 1 + ROUND.giveUpAfter });
+  // Dying long after its furthest point means it wandered off, so that is stuck too.
+  const wandered = await run((brains) => brains.map(() => attempt({ outcome: Outcome.Died, ticks: 50 + ROUND.wanderTicks })));
+  expect(wandered.secondWind).toBe(true);
   const stuck = await run((brains) => brains.map(() => attempt({ outcome: Outcome.Stalled })));
   expect(stuck).toMatchObject({ secondWind: true, generations: 1 + ROUND.giveUpAfter + ROUND.secondWind });
   // Progress during the second wind starts the normal count again, without another second wind.
@@ -94,7 +97,7 @@ it('needs enough agents to finish, and counts a rising number of finishers as pr
   expect(result.generations).toBe(41);
 });
 
-it('leaves the warm-up able to finish the starter level', async () => {
+it('leaves the warm-up able to finish the starter level, even with a distant saw', async () => {
   // This seed is from a real game. Its swarm fails practice courses, and once began round 1 unable to finish anything.
   const seed = 65662631;
   const pool = createNodePool(6);
@@ -104,8 +107,13 @@ it('leaves the warm-up able to finish the starter level', async () => {
   };
   try {
     const { swarm } = await trainWarmUp({ swarm: createSwarm(seed), evaluateOn });
-    const results = await evaluateOn(STARTER_LEVEL)(swarm.agents.map((agent) => agent.brain), 0, 0);
-    expect(results.filter((result) => result.outcome === Outcome.Finished).length).toBeGreaterThan(20);
+    const finishers = async (level: Level) =>
+      (await evaluateOn(level)(swarm.agents.map((agent) => agent.brain), 0, 0)).filter((result) => result.outcome === Outcome.Finished).length;
+    const normal = await finishers(STARTER_LEVEL);
+    expect(normal).toBeGreaterThan(20);
+    // A saw high above that touches nobody must not throw them off. It once stopped more than half.
+    const saw: Piece = { type: 'saw', x1: 33, y1: 2, x2: 38, y2: 2, radius: 0.7, speed: 5 };
+    expect(await finishers({ ...STARTER_LEVEL, pieces: [saw] })).toBeGreaterThan(normal * 0.75);
   } finally {
     pool.close();
   }

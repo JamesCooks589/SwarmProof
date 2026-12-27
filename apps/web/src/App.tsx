@@ -227,7 +227,7 @@ function Result({ session, snapshot: { record, game } }: { session: Session; sna
     return (
       <Message
         title="The swarm gave up!"
-        text={`${record.secondWind ? 'Even a second wind was not enough. ' : ''}After ${plural(record.generations, 'generation')} it had stopped getting anywhere. Now prove the level is possible: beat it yourself and you win.`}
+        text={`${record.secondWind ? 'Even a second wind was not enough. ' : ''}After ${plural(record.generations, 'generation')} it had stopped getting anywhere. Now prove your ${record.pieceName?.toLowerCase()} can be beaten: start where the swarm last stood before it, reach the exit, and you win.`}
       >
         {again}
         <Button primary onClick={() => session.play()}>Beat it yourself</Button>
@@ -312,12 +312,12 @@ function Building({ session, snapshot: { offer, placing } }: { session: Session;
 function Playing({ session, snapshot: { play, game } }: { session: Session; snapshot: Snapshot }) {
   const status = useSyncExternalStore(session.subscribeStatus, session.getStatus);
   if (!play) return null;
-  const { proving, finishedIn, ghostTime } = play;
+  const { proving, partWay, finishedIn, ghostTime } = play;
   const back = game?.phase === 'building' ? 'Back to building' : 'Back to your result';
   if (finishedIn !== undefined) {
     const race = ghostTime === undefined ? '' : ghostTime > finishedIn ? ` The swarm’s best is ${ghostTime.toFixed(2)} s, so you win.` : ` The swarm’s best is ${ghostTime.toFixed(2)} s.`;
     return (
-      <Message title={proving ? 'You did it!' : `You finished in ${finishedIn.toFixed(2)} s`} text={proving ? `You beat it in ${finishedIn.toFixed(2)} s. The swarm never could.` : race}>
+      <Message title={proving ? 'You did it!' : `You finished in ${finishedIn.toFixed(2)} s`} text={proving ? partWay ? `The swarm got you that far. You did the part it never could, in ${finishedIn.toFixed(2)} s.` : `You beat it in ${finishedIn.toFixed(2)} s. The swarm never could.` : race}>
         {!proving && <Button onClick={() => session.restartPlay()}>Play again (R)</Button>}
         <Button primary onClick={() => session.stopPlaying()}>{proving ? 'See your result' : back}</Button>
       </Message>
@@ -331,7 +331,7 @@ function Playing({ session, snapshot: { play, game } }: { session: Session; snap
         <>
           <span className="numbers">{status?.playing === 'ready' ? 'Move or jump to start.' : numbers}</span>{' '}
           <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move, <kbd>Space</kbd> to jump (hold to go higher), <kbd>R</kbd> to restart.
-          Jump against a wall to wall-jump. The faint one is the swarm’s best run.
+          Jump against a wall to wall-jump. {partWay ? 'You start where the swarm’s best run last stood before your trap. The faint one shows what it did next.' : 'The faint one is the swarm’s best run.'}
         </>
       }
     >
@@ -354,7 +354,7 @@ function End({ session, snapshot: { game } }: { session: Session; snapshot: Snap
         <h2>{won ? 'Swarmproof!' : 'The swarm survived'}</h2>
         <p data-testid="score">
           {won
-            ? `You stopped the swarm in round ${game.round} of ${GAME.rounds} and beat the level yourself. Stopping it sooner is better.`
+            ? `You stopped the swarm in round ${game.round} of ${GAME.rounds} and beat the part it could not. Stopping it sooner is better.`
             : `It got past all ${GAME.rounds} of your traps, but you made it work for ${plural(total, 'generation')}. More is better.`}
         </p>
         <ol className="history">

@@ -1,7 +1,7 @@
 /** Runs one visitor's game: connects the rules, the training workers, the scene and saving. */
 import {
   addPiece, beginWarmUp, compileLevel, createSwarm, endTraining, gameCode, KeyGenerationPicker, levelInRound, levelOf, limitsIn, looksBeatable, makePiece,
-  newGame, offerPieces, Outcome, placementProblem, proveLevel, SIM_VERSION, Tile, takeBackPiece, trainingRound, trainRound, trainWarmUp, turnsOf,
+  newGame, offerPieces, Outcome, placementProblem, proofStart, proveLevel, SIM_VERSION, Tile, takeBackPiece, trainingRound, trainRound, trainWarmUp, turnsOf,
   Attempt, DT, type Agent, type GameState, type GenerationReport, type KeyGeneration, type Level, type Piece, type RoundRecord, type Template,
   type WorkerPool,
 } from '@swarmproof/sim';
@@ -34,7 +34,7 @@ export interface Snapshot {
   placing: Placing | undefined;
   live: { generation: number; deaths: number; finished: number; stalledFor: number; givesUpIn: number; secondWind: boolean; lesson: number };
   replay: { round: number; keys: KeyGeneration[]; index: number; speed: number } | undefined;
-  play: { proving: boolean; finishedIn: number | undefined; ghostTime: number | undefined } | undefined;
+  play: { proving: boolean; /** They start part of the way along. */ partWay: boolean; finishedIn: number | undefined; ghostTime: number | undefined } | undefined;
   /** Something worth knowing that does not stop the game. */
   notice: string | undefined;
   error: string | undefined;
@@ -481,8 +481,10 @@ export class Session {
     this.scene!.renderer.setHeat(undefined);
     this.scene!.renderer.setPreview(undefined, true);
     const ghostTime = ghost && timeOf(level, ghost);
-    this.update({ game: state, view: 'playing', play: { proving, ghostTime, finishedIn: undefined } });
-    this.scene!.play(level, ghost, (seconds) => this.finishPlay(seconds));
+    // The swarm has shown the first part is possible, so the visitor only proves the part from their newest trap on.
+    const from = proving && rival ? proofStart(level, rival) : undefined;
+    this.update({ game: state, view: 'playing', play: { proving, partWay: from !== undefined && from.tick > 0, ghostTime, finishedIn: undefined } });
+    this.scene!.play(level, ghost, (seconds) => this.finishPlay(seconds), from);
   }
 
   /** Called when the visitor reaches the exit. */

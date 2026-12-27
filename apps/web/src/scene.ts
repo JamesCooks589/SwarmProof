@@ -2,7 +2,7 @@
  * What happens on the level: nothing, a swarm being replayed, or a person playing.
  * It steps the simulation at exactly 60 ticks a second, whatever the screen's refresh rate.
  */
-import { Attempt, compileLevel, DT, Outcome, Status, World, type CompiledLevel, type Level } from '@swarmproof/sim';
+import { Attempt, compileLevel, DT, levelFrom, Outcome, Status, World, type CompiledLevel, type Level, type ProofStart } from '@swarmproof/sim';
 import { COLOURS } from './colours.ts';
 import { Keyboard } from './keyboard.ts';
 import { Renderer, type Body } from './renderer.ts';
@@ -104,8 +104,12 @@ class Watching implements Activity {
 
 class Playing implements Activity {
   private readonly level: CompiledLevel;
+  /** The same level, but starting where the visitor starts. */
+  private readonly ownLevel: CompiledLevel;
   private readonly keyboard: Keyboard;
   private readonly ghostBrain: Float32Array | undefined;
+  /** Ticks of the ghost's run that have already happened when the visitor starts. */
+  private readonly headStart: number;
   private readonly onFinish: (seconds: number) => void;
   private world: World;
   private ghost: Attempt | undefined;
@@ -113,23 +117,26 @@ class Playing implements Activity {
   private deaths = 0;
   private wait = 0;
 
-  constructor(level: CompiledLevel, keyboard: Keyboard, ghostBrain: Float32Array | undefined, onFinish: (seconds: number) => void) {
+  constructor(level: CompiledLevel, keyboard: Keyboard, ghostBrain: Float32Array | undefined, onFinish: (seconds: number) => void, from?: ProofStart) {
     this.level = level;
+    this.ownLevel = from ? compileLevel(levelFrom(level.source, from)) : level;
+    this.headStart = from?.tick ?? 0;
     this.keyboard = keyboard;
     this.ghostBrain = ghostBrain;
     this.onFinish = onFinish;
-    this.world = new World(level);
+    this.world = new World(this.ownLevel, this.headStart);
     this.restart();
   }
 
   restart(): void {
-    this.world = new World(this.level);
+    this.world = new World(this.ownLevel, this.headStart);
     this.ghost = this.ghostBrain && new Attempt(this.level, this.ghostBrain);
+    for (let i = 0; i < this.headStart; i++) this.ghost?.step();
     this.phase = 'ready';
     this.wait = 0;
   }
 
-  tick = () => this.world.tick;
+  tick = () => this.headStart + this.world.tick;
   positions = () => (this.ghost ? [this.ghost.world, this.world] : [this.world]).map(({ x, y }) => ({ x, y }));
 
   step(): void {
@@ -199,10 +206,11 @@ export class Scene {
     this.begin(new Watching(compiled, clip, onEnd));
   }
 
-  play(level: Level, ghost: Float32Array | undefined, onFinish: (seconds: number) => void): void {
+  /** `from` starts the visitor part of the way along, level with the ghost. */
+  play(level: Level, ghost: Float32Array | undefined, onFinish: (seconds: number) => void, from?: ProofStart): void {
     const compiled = compileLevel(level);
     this.renderer.setLevel(compiled);
-    this.begin(new Playing(compiled, this.keyboard, ghost, onFinish));
+    this.begin(new Playing(compiled, this.keyboard, ghost, onFinish, from));
   }
 
   restartPlay(): void {

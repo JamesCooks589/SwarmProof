@@ -6,7 +6,7 @@
  *
  * Changing any value changes how replays play out, so bump SIM_VERSION too.
  */
-export const SIM_VERSION = 7;
+export const SIM_VERSION = 8;
 
 export const TICKS_PER_SECOND = 60;
 export const DT = 1 / TICKS_PER_SECOND;
@@ -63,6 +63,8 @@ export const ATTEMPT = {
 export const BRAIN = {
   hidden: 16,
   rayRange: 12,
+  /** Saws further away than this are not sensed, and nearer ones are sensed more strongly. */
+  sawRange: 12,
   /** Spread of the random starting weights. */
   initialWeightScale: 1,
 } as const;
@@ -109,10 +111,12 @@ export const ROUND = {
   /** The swarm gives up after this many generations in a row without progress. */
   giveUpAfter: 25,
   /**
-   * If the best agent is still alive when the swarm is about to give up, it has beaten the traps
-   * but got stuck. The swarm then gets this many more generations, once per round.
+   * If the best agent is still alive when the swarm is about to give up, or wandered off before it
+   * died, it got past the traps but got stuck. The swarm then gets this many more generations, once per round.
    */
   secondWind: 25,
+  /** An agent that dies this long after its furthest point wandered off. That counts as stuck, not as beaten by a trap. */
+  wanderTicks: 60,
   generationCap: 150,
   warmUpCap: 300,
   /** After cracking a level, train until this share finishes or this many generations pass. */
@@ -136,6 +140,14 @@ export const GAME = {
   clearance: 1,
   /** Most key generations kept for each round's replay. */
   keyGenerations: 5,
+} as const;
+
+/** Where the visitor starts when they must beat a level the swarm could not. */
+export const PROOF = {
+  /** They start at least this many tiles before the newest trap. */
+  trapMargin: 1.5,
+  /** They start at least this far from the exit, in tiles along the route. */
+  exitMargin: 10,
 } as const;
 
 export const SWARM = {

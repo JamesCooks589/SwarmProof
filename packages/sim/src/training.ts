@@ -43,7 +43,7 @@ export interface RoundResult {
   /** Generation in which the first agent finished, or 0 if none did. */
   firstFinish: number;
   catchUpGenerations: number;
-  /** Whether the swarm needed extra time because its best agent was alive but stuck. */
+  /** Whether the swarm needed extra time because its best agent got past the traps but got stuck. */
   secondWind: boolean;
   /** Longest run of generations without progress before cracking or giving up. */
   longestStall: number;
@@ -84,7 +84,9 @@ export async function trainRound(options: RoundOptions): Promise<RoundResult> {
         stalledFor = 0;
         patience = limits.giveUpAfter;
       } else stalledFor++;
-      if (stalledFor >= patience && !secondWind && !warmUp && limits.secondWind > 0 && results[best].outcome !== Outcome.Died) {
+      const { outcome, ticks, progressTick } = results[best];
+      const pastTheTraps = outcome !== Outcome.Died || ticks - progressTick >= limits.wanderTicks;
+      if (stalledFor >= patience && !secondWind && !warmUp && limits.secondWind > 0 && pastTheTraps) {
         secondWind = true;
         patience += limits.secondWind;
       }

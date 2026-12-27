@@ -162,7 +162,7 @@ export class BrainRunner {
     inputs[offset + 3] = surface === Tile.Bounce ? 1 : 0;
   }
 
-  /** Position and movement of the two nearest saws, relative to the agent. Zeros if there are none. */
+  /** Position and movement of the two nearest saws, relative to the agent. Zeros if there are none in range. */
   private senseMovingHazards(world: World, x: number, y: number, offset: number): void {
     const { inputs } = this;
     inputs.fill(0, offset, offset + HAZARDS_SEEN * VALUES_PER_HAZARD);
@@ -184,10 +184,12 @@ export class BrainRunner {
 
       const direction = sawDirection(saw, world.tick + world.sawOffset);
       const perSecond = saw.legTicks ? (direction * TICKS_PER_SECOND) / saw.legTicks : 0;
-      inputs[slot] = squash(dx / 4);
-      inputs[slot + 1] = squash(dy / 4);
-      inputs[slot + 2] = ((saw.x2 - saw.x1) * perSecond - world.vx) / PLAYER.runSpeed;
-      inputs[slot + 3] = ((saw.y2 - saw.y1) * perSecond - world.vy) / PLAYER.maxFallSpeed;
+      // Fade with distance. Otherwise a saw far behind an agent can outweigh the way to the exit.
+      const nearness = Math.max(0, 1 - Math.sqrt(distance) / BRAIN.sawRange);
+      inputs[slot] = nearness * squash(dx / 4);
+      inputs[slot + 1] = nearness * squash(dy / 4);
+      inputs[slot + 2] = (nearness * ((saw.x2 - saw.x1) * perSecond - world.vx)) / PLAYER.runSpeed;
+      inputs[slot + 3] = (nearness * ((saw.y2 - saw.y1) * perSecond - world.vy)) / PLAYER.maxFallSpeed;
     }
   }
 }

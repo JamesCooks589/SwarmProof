@@ -4,7 +4,7 @@
 
 ## What this is
 
-A browser game. A swarm of 200 small platformer characters tries to beat a level. Each round the visitor adds one trap, and the swarm evolves live until it finds a way through. The visitor has 10 rounds to build something the swarm can't beat, then has to beat it themselves to prove it is possible.
+A browser game. A swarm of 200 small platformer characters tries to beat a level. Each round the visitor adds one trap, and the swarm evolves live until it finds a way through. The visitor has 10 rounds to build something the swarm can't beat, then has to beat the part it could not, to prove it is possible.
 
 It is a portfolio project. Its job is to show an understanding of neuroevolution in a way that is fun without any explanation: small neural networks improved by evolution, with no gradients and no training data. Deep reinforcement learning joins later as a rival swarm.
 
@@ -57,9 +57,11 @@ Following one chosen agent comes later (see Later ideas), but the saved IDs and 
 - **The swarm wins** if it beats all 10 rounds.
 - **The swarm gives up** when it stops improving, not simply because it has failed many times. It gives up after 25 generations in a row with no meaningful progress, or at a hard cap of 150 generations in the round *(tune)*. Meaningful progress means the best agent gets at least half a tile further along the route than any before it in that round *(tune)*, or more agents finish than in any generation before.
 - In rounds 1 to 3 it waits 60 generations instead of 25, so one good trap rarely ends the game early *(tune)*.
-- **Second wind:** if the swarm is about to give up but its best agent is still alive, it has survived the traps and got stuck. The swarm then gets 25 more generations, once per round *(tune)*. This avoids hollow wins where an agent beats the traps and just stops.
-- When the swarm gives up, the visitor must beat the level.
-  - If they beat it, the level is **Swarmproof**, the visitor wins and the game ends.
+- **Second wind:** if the swarm is about to give up but its best agent is still alive, or died more than a second after its furthest point *(tune)*, it got past the traps and then got stuck or wandered off. The swarm then gets 25 more generations, once per round *(tune)*. This avoids hollow wins where an agent beats the traps and just stops.
+- When the swarm gives up, the visitor must beat the part it could not.
+  - They start from the last safe ground the swarm's best agent stood on before the newest trap. If it never reached that trap, they start from the last safe ground before its furthest point. The swarm has already shown the part before that is possible, sometimes with jumps no person could time.
+  - They never start in the path of a saw, or within 10 tiles of the exit *(tune)*.
+  - If they reach the exit, the level is **Swarmproof**, the visitor wins and the game ends.
   - If they can't, they remove the last piece and choose a different one. The swarm returns to how it was before that piece, and the round's generations are not counted.
 
 **Scoring:** count generations, such as "it took 43 generations to beat your saw". A visitor who wins is ranked by round, and earlier is better. If the swarm survives, the score is the total generations the visitor forced it to use, and higher is better.
@@ -71,7 +73,7 @@ The visitor can also play the level at any time and race a ghost of the swarm's 
 - Scored games always use a swarm of 200. Do not shrink it on slow devices; reduce drawing first and tell the visitor.
 - Nothing can be placed on or right beside the start or exit.
 - Reject a placement that completely seals off the exit.
-- If the route finder sees a gap but no route the character can jump, warn the visitor and allow the piece. The check will not be perfect, which is why the visitor has to beat the level.
+- If the route finder sees a gap but no route the character can jump, warn the visitor and allow the piece. The check will not be perfect, which is why the visitor has to beat the part the swarm could not.
 
 ### Pieces
 
@@ -94,7 +96,7 @@ A level fits on one screen, about 40 by 22 tiles *(tune)*. Pieces snap to the gr
 **Brain:** one small feed-forward network per agent, with one hidden layer of about 16 units *(tune)*. It receives:
 - 8 rays, each giving the distance to the nearest solid tile and the nearest hazard, and the surface type of that tile (normal, ice or bounce pad)
 - its own speed, and whether it is touching the ground or a wall, and what surface it is touching
-- position and movement of the two nearest moving hazards, relative to itself
+- position and movement of the two nearest moving hazards, relative to itself, fading to nothing at 12 tiles
 - the direction of the route to the exit, from the route finder below
 
 It does not receive its absolute position or the time, since those make it easier to memorise one level.

@@ -14,7 +14,8 @@ await server.listen();
 mkdirSync('test-results', { recursive: true });
 
 const harmless = (i: number): Piece => ({ type: 'block', x: 6 + i * 3, y: 4, w: 2, h: 1 });
-const wall: Piece = { type: 'block', x: 20, y: 0, w: 1, h: 14 };
+// It leaves a gap at the top, because the game never allows a sealed level.
+const wall: Piece = { type: 'block', x: 20, y: 1, w: 1, h: 13 };
 
 function check(condition: boolean, what: string): void {
   if (!condition) throw new Error(what);
@@ -140,9 +141,16 @@ async function winningGame(page: Page, name: string): Promise<void> {
   await page.getByText('The swarm gave up!').waitFor();
   await click('Beat it yourself');
   await view('playing');
+  const standing = () => page.evaluate(() => (({ x, y, tick }) => ({ x, y, tick }))((window as any).swarmproof.scene.activity.world));
+  const spot = await standing();
+  check(spot.x > 20 && spot.tick === 0, `The proof run did not start where the swarm got to, but at ${spot.x}, ${spot.y}`);
+  await shot('8b-proving');
   await page.keyboard.down('ArrowRight');
   await page.waitForTimeout(500);
   await page.keyboard.up('ArrowRight');
+  await page.keyboard.press('KeyR');
+  await page.waitForTimeout(100);
+  check(JSON.stringify(await standing()) === JSON.stringify(spot), 'Restarting did not go back to the start of the proof run');
   await click(/I can’t/);
   await view('building');
   check((await pieces()) === 2 && (await total()) === beforeWall, 'Taking a piece back did not restore the game');

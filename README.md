@@ -11,6 +11,7 @@ Needs Node 24 or newer.
 | `npm test` | Runs the tests |
 | `npm run build` | Checks types and builds the static site |
 | `npm run check:game` | Plays whole games in Chrome and Firefox (run `npx playwright install firefox` once) |
+| `node tools/lists.ts` | Compares version 7 with the current rules on fixed lists of traps. Add game code files to include real games |
 | `npm run balance` | Scripted visitors play whole games, to see who wins |
 | `npm run bench` | Times generations with different worker counts |
 | `npm run check:browsers` | Compares Node, Chrome and Firefox (run `npm run build` first, and `npx playwright install firefox` once) |

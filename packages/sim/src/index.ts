@@ -17,3 +17,4 @@ export * from './catalogue.ts';
 export * from './placement.ts';
 export * from './key-generations.ts';
 export * from './game.ts';
+export * from './proof.ts';

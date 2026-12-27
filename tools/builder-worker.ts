@@ -1,8 +1,8 @@
 /** Plays whole games with a scripted visitor, to balance the pieces and limits. */
 import { parentPort } from 'node:worker_threads';
 import {
-  addPiece, Attempt, beginWarmUp, compileLevel, createRandom, createSwarm, endTraining, levelOf, looksBeatable, makePiece, newGame,
-  offerPieces, Outcome, placementProblem, proveLevel, runBatch, takeBackPiece, trainingRound, trainRound, trainWarmUp, turnsOf, limitsIn,
+  addPiece, Attempt, beginWarmUp, compileLevel, createRandom, createSwarm, endTraining, levelFrom, levelOf, looksBeatable, makePiece, newGame,
+  offerPieces, Outcome, placementProblem, proofStart, proveLevel, runBatch, takeBackPiece, trainingRound, trainRound, trainWarmUp, turnsOf, limitsIn,
   type Evaluate, type EvolutionSettings, type Level, type Piece, type RoundSettings,
 } from '@swarmproof/sim';
 import { solve } from './solver.ts';
@@ -39,6 +39,7 @@ async function play({ style, seed, evolution, limits }: BuilderJob): Promise<Bui
   let state = beginWarmUp(newGame(seed));
   let swarm = createSwarm(seed);
   let champion = swarm.agents[0].brain;
+  let rival = champion;
   let takenBack = 0;
   const secondWinds: BuilderResult['secondWinds'] = [];
 
@@ -98,12 +99,13 @@ async function play({ style, seed, evolution, limits }: BuilderJob): Promise<Bui
       state = endTraining(state, result);
       if (result.secondWind) secondWinds.push({ round: state.round, cracked: result.cracked });
       // When the swarm gives up, it stays as it was before the piece.
-      if (state.phase !== 'proving') ({ swarm, champion } = result);
+      if (state.phase === 'proving') rival = result.champion;
+      else ({ swarm, champion } = result);
     } else if (state.phase === 'building') {
       const { piece, name } = choosePiece();
       state = addPiece(state, piece, name);
     } else if (state.phase === 'proving') {
-      if (solve(levelOf(state), 300_000).recording) state = proveLevel(state);
+      if (solve(levelFrom(levelOf(state), proofStart(levelOf(state), rival)), 300_000).recording) state = proveLevel(state);
       else {
         state = takeBackPiece(state);
         takenBack++;
